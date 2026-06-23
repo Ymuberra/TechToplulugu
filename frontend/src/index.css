@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Grotesk:wght@300..700&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 25% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 14%;
+
+    --primary: 215 50% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 90% 95%;
+    --secondary-foreground: 215 50% 40%;
+
+    --muted: 220 20% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 215 60% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 91%;
+    --input: 220 15% 91%;
+    --ring: 215 50% 55%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 220 15% 92%;
+    --sidebar-primary: 215 50% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 40% 20%;
+    --sidebar-accent-foreground: 220 15% 92%;
+    --sidebar-border: 220 20% 20%;
+    --sidebar-ring: 215 50% 55%;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(160deg, hsl(220 25% 10%), hsl(215 40% 18%), hsl(215 35% 25%));
+    --card-shadow: 0 1px 3px hsl(220 25% 14% / 0.04), 0 4px 20px hsl(220 25% 14% / 0.04);
+    --card-shadow-hover: 0 8px 40px hsl(215 50% 55% / 0.12);
+    --nav-height: 5rem;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-logo: 'Bebas Neue', sans-serif;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 220 15% 92%;
+    --card: 222 40% 10%;
+    --card-foreground: 220 15% 92%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 220 15% 92%;
+    --primary: 215 50% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 30% 15%;
+    --secondary-foreground: 215 50% 70%;
+    --muted: 220 30% 15%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 215 60% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 215 50% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .nav-glass {
+    @apply backdrop-blur-xl border-b border-border/50;
+    background: hsl(var(--background) / 0.85);
+  }
+  .card-elevated {
+    @apply bg-card rounded-2xl border border-border/60;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+  }
+  .card-elevated:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-4px);
+  }
+  .hero-gradient {
+    background: var(--hero-gradient);
+  }
+  .badge-accent {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-secondary text-secondary-foreground;
+  }
+  .badge-glow {
+    @apply inline-flex items-center px-5 py-2 rounded-full text-sm font-bold;
+    background: hsl(215 50% 55% / 0.15);
+    color: hsl(215 50% 55%);
+    border: 1px solid hsl(215 50% 55% / 0.3);
+    backdrop-filter: blur(8px);
+  }
+  .badge-primary {
+    @apply inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider;
+    background: hsl(215 50% 55% / 0.1);
+    color: hsl(var(--primary));
+  }
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold tracking-tight;
+    font-family: var(--font-display);
+    color: hsl(var(--primary));
+  }
+  .stat-card {
+    @apply flex flex-col items-center justify-center p-8 rounded-2xl;
+    background: hsl(var(--primary) / 0.04);
+    border: 1px solid hsl(var(--primary) / 0.08);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

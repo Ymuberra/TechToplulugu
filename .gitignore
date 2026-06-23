@@ -1,0 +1,27 @@
+# Environment Variables
+backend/.env
+.env
+.env.local
+
+# Node Modules
+backend/node_modules/
+frontend/node_modules/
+
+# Logs
+*.log
+
+# Build
+frontend/dist/
+backend/dist/
+
+# Cache
+.cache/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
